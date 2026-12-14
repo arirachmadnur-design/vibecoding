@@ -1,0 +1,29 @@
+PANDUAN DEPLOY - SMART KOPERASI (InfinityFree / Shared Hosting)
+===============================================================
+
+1. UPLOAD KE HTDOCS
+   - Upload SELURUH isi folder deploy/htdocs/ ke folder htdocs hosting:
+     index.php, .htaccess, css/, storage/, dan folder app-laravel/.
+   - Pastikan file .htaccess ikut terupload (aktifkan "show hidden files" di File Manager/FTP).
+   - Jangan membuat symlink storage:link; gambar sudah dilayani dari htdocs/storage.
+
+2. IMPOR DATABASE
+   - Buka phpMyAdmin, pilih database yang sudah dibuat di panel hosting.
+   - Tab "Import" -> pilih file deploy/database.sql -> Go.
+   - File SQL tidak berisi CREATE DATABASE/USE, jadi bisa diimpor ke database apa pun.
+
+3. MEMBUAT FILE .env
+   - Salin deploy/.env.production.example menjadi app-laravel/.env (di server).
+   - Isi APP_URL dengan domain Anda (https://domain-anda).
+   - Isi DB_HOST, DB_DATABASE, DB_USERNAME, DB_PASSWORD dari panel hosting.
+   - Buat APP_KEY di komputer lokal: php artisan key:generate --show
+     lalu tempel hasilnya ke baris APP_KEY= .
+   - Pastikan PUBLIC_DISK_USE_PUBLIC_PATH=true agar upload dibaca dari htdocs/storage.
+
+4. IZIN FOLDER (jika tersedia di panel hosting)
+   - app-laravel/storage dan app-laravel/bootstrap/cache harus dapat ditulis (chmod 755/775).
+
+5. KEAMANAN
+   - Folder app-laravel sudah diberi .htaccess "Require all denied" agar kode dan .env tidak bisa diakses browser.
+   - Segera ganti password akun ADMIN dan KASIR setelah login pertama.
+   - Jangan pernah mengunggah file .env lokal, folder .git, atau file database cadangan ke folder publik.
